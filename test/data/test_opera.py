@@ -135,7 +135,7 @@ def test_opera_apply_linear_scaling_undetect_fill():
     # DBZH: undetect → -99.0
     scaled = OPERA._apply_linear_scaling(raw, what, "DBZH")
     assert scaled.dtype == np.float32
-    np.testing.assert_allclose(scaled[0], np.nan)
+    assert np.isnan(scaled[0])
     np.testing.assert_allclose(scaled[1], -31.5)
     np.testing.assert_allclose(scaled[2], -99.0)
     np.testing.assert_allclose(scaled[3], -30.5)
