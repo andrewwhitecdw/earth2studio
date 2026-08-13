@@ -324,6 +324,12 @@ class OPERA:
         async_workers: int = 16,
         retries: int = 3,
     ) -> None:
+        if async_timeout <= 0:
+            raise ValueError("async_timeout must be a positive integer")
+        if async_workers <= 0:
+            raise ValueError("async_workers must be a positive integer")
+        if retries < 0:
+            raise ValueError("retries must be non-negative")
         self._cache = cache
         self._verbose = verbose
         self._async_workers = async_workers
